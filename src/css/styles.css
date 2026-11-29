@@ -1,0 +1,129 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+}
+
+.mainGrid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  min-height: 100px;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  text-align: center;
+  flex-wrap: wrap;
+  background-color: rgb(205, 240, 240);
+  width: 100vw;
+  min-height: 50px;
+}
+
+.ticket-column {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid grey;
+  background-color: azure;
+  overflow: hidden;
+  padding: 10px;
+  width: 100vw;
+}
+
+@media only screen and (min-width: 900px) {
+  .ticket-column {
+    width: 33.33vw;
+  }
+}
+
+.ticket-button {
+  border: 1px solid !important;
+}
+
+.ticket-buttons {
+  margin: 6px 6px 0 0;
+  display: flex;
+  width: 40%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ticket-heading {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket-title {
+  margin: 4px;
+  width: 50%;
+  overflow-wrap: break-word;
+  font-weight: bold;
+}
+
+.ticket-card {
+  border: none;
+  background-color: white;
+  border-radius: 10px;
+}
+
+.card-description {
+  overflow-wrap: break-word;
+  margin: 4px;
+}
+
+.add-form {
+  background-color: lightblue;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: absolute;
+  height: 300px;
+  width: 350px;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.add-form-input {
+  padding: 20px;
+  min-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.add-ticket-margin-left {
+  margin-left: 20px;
+}
+
+.add-ticket-margin-bottom {
+  margin-bottom: 10px;
+}
+
+.card-button-gray {
+  filter: invert(30%) sepia(32%) saturate(27%) hue-rotate(340deg)
+    brightness(96%) contrast(89%);
+}
+
+.card-button-white {
+  filter: invert(59%) sepia(100%) saturate(0%) hue-rotate(157deg)
+    brightness(87%) contrast(85%);
+}
+
+.tagline {
+  margin-top: "10px";
+}
