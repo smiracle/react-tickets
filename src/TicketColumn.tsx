@@ -1,81 +1,81 @@
-import React from "react";
+import { useState, DragEvent } from "react";
 import TicketCard from "./TicketCard";
-import Row from "react-bootstrap/Row";
-import Container from "react-bootstrap/Container";
-import Ticket from "./Ticket";
+import { COLUMNS, Ticket, moveTicket } from "./Ticket";
 
-interface TicketColumnProps {
-  columnStatus: string;
-  columnName: string;
+type TicketColumnProps = {
+  column: (typeof COLUMNS)[number];
   tickets: Ticket[];
-  setTicketsFunc: (tickets: Ticket[]) => void;
-}
-const TicketColumn: React.FC<TicketColumnProps> = (props) => {
-  const [dragOver, setDragOver] = React.useState(false);
-  const handleDragOverStart = () => setDragOver(true);
-  const handleDragOverEnd = () => setDragOver(false);
+  allTickets: Ticket[];
+  setTickets: (tickets: Ticket[]) => void;
+  onEdit: (ticket: Ticket) => void;
+  onDelete: (ticketId: string) => void;
+  isFiltered?: boolean;
+};
 
-  const handleDragStart = (event: React.DragEvent<HTMLDivElement>) => {
-    event.dataTransfer.setData("text", event.currentTarget.id);
+function TicketColumn({
+  column,
+  tickets,
+  allTickets,
+  setTickets,
+  onEdit,
+  onDelete,
+  isFiltered = false,
+}: TicketColumnProps) {
+  const [isDragOver, setIsDragOver] = useState(false);
+  const columnTickets = tickets.filter(
+    (ticket) => ticket.status === column.status
+  );
+
+  const handleDragStart = (event: DragEvent<HTMLDivElement>) => {
+    event.dataTransfer.setData("text/plain", event.currentTarget.id);
   };
 
-  const enableDropping = (event: React.DragEvent<HTMLDivElement>) => {
-    setDragOver(true);
+  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
+    setIsDragOver(true);
   };
 
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
-    const id = event.dataTransfer.getData("text");
-    moveTicketToColumn(id, props.columnStatus);
-    setDragOver(false);
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const ticketId = event.dataTransfer.getData("text/plain");
+    setTickets(moveTicket(allTickets, ticketId, column.status));
+    setIsDragOver(false);
   };
-
-  function moveTicketToColumn(ticketId: string, column: string) {
-    let newTicketList = props.tickets.filter((ticket) => {
-      if (ticket.id === ticketId) {
-        ticket.ticketState = column;
-      }
-      return ticket;
-    });
-
-    // Always send moved tickets to the bottom of the column
-    newTicketList = props.tickets.sort((x) => {
-      return x.id === ticketId ? 0 : -1;
-    });
-
-    props.setTicketsFunc(newTicketList);
-  }
 
   return (
-    <div
-      className="ticket-column"
-      onDragOver={enableDropping}
+    <section
+      className={
+        isDragOver ? "ticket-column ticket-column-drop" : "ticket-column"
+      }
+      aria-label={`${column.label} column`}
+      onDragOver={handleDragOver}
+      onDragLeave={() => setIsDragOver(false)}
       onDrop={handleDrop}
-      onDragEnter={handleDragOverStart}
-      onDragLeave={handleDragOverEnd}
     >
-      <Container style={dragOver ? { border: "1px dashed" } : {}}>
-        <Row>
-          <h4>{props.columnName}</h4>
-          {props.tickets
-            .filter((ticket) => {
-              return ticket.ticketState === props.columnStatus;
-            })
-            .map((ticket, index) => {
-              return (
-                <TicketCard
-                  key={index}
-                  currentTicket={ticket}
-                  tickets={props.tickets}
-                  setTicketsFunc={props.setTicketsFunc}
-                  handleDragStart={handleDragStart}
-                />
-              );
-            })}
-        </Row>
-      </Container>
-    </div>
+      <h4>
+        {column.label}{" "}
+        <span className="column-count">({columnTickets.length})</span>
+      </h4>
+
+      {columnTickets.length === 0 ? (
+        <p className="empty-column">
+          {isFiltered ? "No matching tickets." : "No tickets here yet."}
+        </p>
+      ) : (
+        columnTickets.map((ticket) => (
+          <TicketCard
+            key={ticket.id}
+            ticket={ticket}
+            tickets={allTickets}
+            setTickets={setTickets}
+            onDragStart={handleDragStart}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
+        ))
+      )}
+    </section>
   );
-};
+}
 
 export default TicketColumn;
