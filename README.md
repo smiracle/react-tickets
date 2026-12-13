@@ -2,7 +2,7 @@
 
 A small React + TypeScript kanban board. Add, edit, search, and drag tickets across **Todo**, **In Progress**, and **Done**. Ticket data persists in `localStorage` (no backend).
 
-**Live demo:** https://6b1f0649b122ead3d970fc3d--react-tickets.netlify.app/
+**Live demo:** https://react-tickets.netlify.app/
 
 ![Tickets board](public\Screenshot.png)
 
